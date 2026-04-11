@@ -17,7 +17,6 @@ const DAILY_SPEND = 1750;
 function generateAIResponse(userText: string): Message {
   const lower = userText.toLowerCase();
 
-  // Parse amount from message
   const amountMatch = userText.match(/\d+/);
   const amount = amountMatch ? parseInt(amountMatch[0]) : 0;
 

@@ -14,10 +14,6 @@ export default function Welcome() {
   const { user } = useUser();
 
   const [step, setStep] = useState(0);
-  // 0 → welcome text
-  // 1 → "AI анализирует..."
-  // 2 → level reveal
-  // 3 → show button
 
   useEffect(() => {
     if (!user) { navigate("/login"); return; }
@@ -34,7 +30,7 @@ export default function Welcome() {
   const level = user.level;
   const gameLevel = Math.floor(level / 10);
   const info = getLevelInfo(level);
-  const progressPercent = (level % 10) * 10; // прогресс до следующего уровня
+  const progressPercent = (level % 10) * 10;
 
   return (
     <div

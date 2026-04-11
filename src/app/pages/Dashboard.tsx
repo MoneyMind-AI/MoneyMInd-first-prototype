@@ -40,7 +40,6 @@ export default function Dashboard() {
 
   return (
     <div className="pb-28 px-4 pt-6 space-y-4">
-      {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -64,7 +63,6 @@ export default function Dashboard() {
         </button>
       </motion.div>
 
-      {/* Balance Card */}
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
@@ -76,7 +74,6 @@ export default function Dashboard() {
           boxShadow: "0 8px 32px rgba(124, 58, 237, 0.2)",
         }}
       >
-        {/* Decorative circles */}
         <div
           className="absolute -top-8 -right-8 w-40 h-40 rounded-full opacity-20"
           style={{ background: "radial-gradient(circle, #7c3aed, transparent)" }}
@@ -112,7 +109,6 @@ export default function Dashboard() {
         </div>
       </motion.div>
 
-      {/* AI Forecast Warning */}
       <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}

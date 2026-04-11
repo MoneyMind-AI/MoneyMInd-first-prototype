@@ -4,7 +4,7 @@ export interface User {
   name: string;
   email: string;
   balance: number;
-  level: number; // 0–100 финансовый счёт
+  level: number;
   age?: number;
 }
 
@@ -25,7 +25,6 @@ interface UserContextType {
 const UserContext = createContext<UserContextType | null>(null);
 const STORAGE_KEY = "financeai_user";
 
-/** "AI-магия": уровень зависит от баланса + имени, выглядит как анализ */
 function calcLevel(name: string, balance: number): number {
   const nameSeed = name.split("").reduce((a, c) => a + c.charCodeAt(0), 0) % 18;
   const balanceFactor = Math.min(Math.floor(balance / 350), 52);
@@ -58,7 +57,6 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         return true;
       }
     }
-    // Demo-режим: любые валидные данные
     const demoUser: User = {
       name: email.split("@")[0],
       email,
